@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEROP — Вейп-шоп</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #070a08;
+      color: #f0fdf4;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .age-bar {
+      background: #0d1610;
+      color: #4ade80;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 1px solid #16301f;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      border-bottom: 1px solid #16301f;
+      position: sticky;
+      top: 0;
+      background: rgba(7, 10, 8, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #22c55e;
+      text-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
+    }
+    .btn, .tab {
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .btn {
+      background: #16a34a;
+      color: #050a06;
+      border: none;
+      padding: 10px 18px;
+      font-weight: 800;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-block;
+    }
+    .btn:hover {
+      background: #4ade80; /* чуть светлее при наведении */
+      box-shadow: 0 0 18px rgba(74, 222, 128, 0.55);
+      transform: translateY(-1px);
+    }
+    .hero {
+      text-align: center;
+      padding: 72px 20px 40px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .hero h1 { font-size: 42px; margin-bottom: 14px; }
+    .hero p { color: #86efac; opacity: 0.75; font-size: 17px; margin-bottom: 24px; }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 0 8% 28px;
+    }
+    .tab {
+      background: #0d1410;
+      color: #bbf7d0;
+      border: 1px solid #1b3324;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .tab:hover {
+      background: #15251b; /* капля светлее для обычной вкладки */
+      border-color: #22c55e;
+    }
+    .tab.active {
+      background: #16a34a;
+      color: #050a06;
+      border-color: #16a34a;
+    }
+    .tab.active:hover {
+      background: #4ade80;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 8% 60px;
+    }
+    .card {
+      background: #0d1410;
+      border: 1px solid #1b3324;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tag { font-size: 12px; color: #4ade80; text-transform: uppercase; font-weight: 700; }
+    .card h3 { font-size: 19px; margin-top: 4px; }
+    .card p { color: #9ca3af; font-size: 14px; margin-top: 6px; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-size: 18px; font-weight: 800; color: #4ade80; }
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: #4b6354;
+      border-top: 1px solid #16301f;
+      font-size: 14px;
+    }
+
+    /* Зелёные искры */
+    .spark {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #86efac;
+      box-shadow: 0 0 8px #22c55e, 0 0 14px #4ade80;
+      pointer-events: none;
+      z-index: 9999;
+      animation: sparkFly 0.55s ease-out forwards;
+    }
+    @keyframes sparkFly {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(0);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="age-bar">18+ • Информационная витрина. Никотиносодержащая продукция вызывает зависимость.</div>
+
+  <header>
+    <div class="logo">SEROP</div>
+    <a href="#catalog" class="btn">Каталог</a>
+  </header>
+
+  <section class="hero">
+    <h1>Устройства, жидкости и расходники</h1>
+    <p>Актуальное наличие, честные характеристики и быстрое оформление через менеджера.</p>
+    <button class="btn" onclick="alert('Менеджер в Telegram: @serop_ua')">Связаться с менеджером</button>
+  </section>
+
+  <div class="tabs" id="catalog">
+    <button class="tab active" onclick="filterItems('all', this)">Всё</button>
+    <button class="tab" onclick="filterItems('pods', this)">POD-системы</button>
+    <button class="tab" onclick="filterItems('liquids', this)">Жидкости</button>
+    <button class="tab" onclick="filterItems('coils', this)">Картриджи</button>
+  </div>
+
+  <section class="grid" id="items">
+    <article class="card" data-cat="pods">
+      <div>
+        <div class="tag">POD-система</div>
+        <h3>Xlim Pro 2 Style</h3>
+        <p>Аккумулятор 1300 мАч, USB-C, регулировка обдува.</p>
+      </div>
+      <div class="price-row">
+        <span class="price">1 150 грн</span>
+        <button class="btn" onclick="order('Xlim Pro 2 Style')">В заказ</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="liquids">
+      <div>
+        <div class="tag">Жидкость 30 мл</div>
+        <h3>Mint Ice / 50 мг</h3>
+        <p>Холодная мята, баланс VG/PG 50/50.</p>
+      </div>
+      <div class="price-row">
+        <span class="price">360 грн</span>
+        <button class="btn" onclick="order('Mint Ice 30 мл')">В заказ</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="coils">
+      <div>
+        <div class="tag">Картриджи</div>
+        <h3>Pack 0.6 Ом (3 шт.)</h3>
+        <p>Сменный набор с защитой от протечек.</p>
+      </div>
+      <div class="price-row">
+        <span class="price">420 грн</span>
+        <button class="btn" onclick="order('Pack 0.6 Ом')">В заказ</button>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    18+ • Самовывоз и доставка по Украине • Наличие уточняйте у менеджера
+  </footer>
+
+  <script>
+    function filterItems(cat, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#items .card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+
+    function order(name) {
+      alert('Выбрано: ' + name + '. Отправьте название менеджеру в Telegram.');
+    }
+
+    // Генерация зелёных искр при наведении на любую кнопку
+    document.querySelectorAll('.btn, .tab').forEach(el => {
+      el.addEventListener('mouseenter', (e) => {
+        const rect = el.getBoundingClientRect();
+        for (let i = 0; i < 12; i++) {
+          const spark = document.createElement('span');
+          spark.className = 'spark';
+          const x = rect.left + Math.random() * rect.width;
+          const y = rect.top + Math.random() * rect.height;
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 25 + Math.random() * 45;
+          spark.style.left = x + 'px';
+          spark.style.top = y + 'px';
+          spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+          spark.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 550);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
